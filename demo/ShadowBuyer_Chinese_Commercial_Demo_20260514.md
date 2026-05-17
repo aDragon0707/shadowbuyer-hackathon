@@ -179,6 +179,6 @@ displayed、gross、base 分开报告。证据不足时不强行合并成一个�
 
 如果你对酒店 OTA 展示审计、Booking.com country-view diagnostic、或第一轮 audit sprint 感兴趣，可以联系：
 
-邮箱：adragon@alantern.com
+邮箱：contact@example.com
 
-微信：mlj13416017656
+微信：available upon request
