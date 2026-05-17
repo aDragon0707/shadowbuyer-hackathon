@@ -1,0 +1,433 @@
+{
+  "aggregates": [
+    {
+      "country": "SG",
+      "gross_price_amounts": [
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36
+      ],
+      "gross_price_basis": "gross_price_usd_estimate",
+      "mean_gross_price": 5671.36,
+      "mean_price": 5671.36,
+      "median_gross_price": 5671.36,
+      "median_price": 5671.36,
+      "n_failed": 0,
+      "n_success": 10,
+      "price_amounts": [
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36,
+        5671.36
+      ],
+      "price_basis": "normalized_usd_price",
+      "std_price": 0.0
+    },
+    {
+      "country": "US",
+      "gross_price_amounts": [
+        6000.95,
+        6000.95,
+        6000.95,
+        6000.95,
+        6000.95,
+        6000.95,
+        6000.95,
+        6000.95,
+        6000.95,
+        6000.95
+      ],
+      "gross_price_basis": "gross_price_usd_estimate",
+      "mean_gross_price": 6000.95,
+      "mean_price": 5220.0,
+      "median_gross_price": 6000.95,
+      "median_price": 5220.0,
+      "n_failed": 0,
+      "n_success": 10,
+      "price_amounts": [
+        5220.0,
+        5220.0,
+        5220.0,
+        5220.0,
+        5220.0,
+        5220.0,
+        5220.0,
+        5220.0,
+        5220.0,
+        5220.0
+      ],
+      "price_basis": "normalized_usd_price",
+      "std_price": 0.0
+    }
+  ],
+  "condition_equivalence": {
+    "blocking_fields": [
+      "taxes_fees_included_excluded"
+    ],
+    "checks": [
+      {
+        "equivalent": true,
+        "field": "cancellation_policy",
+        "note": "equivalent across countries",
+        "values_by_country": {
+          "SG": [
+            "free cancellation before 13 june 2026"
+          ],
+          "US": [
+            "free cancellation before 13 june 2026"
+          ]
+        }
+      },
+      {
+        "equivalent": true,
+        "field": "breakfast_included",
+        "note": "equivalent across countries",
+        "values_by_country": {
+          "SG": [
+            false
+          ],
+          "US": [
+            false
+          ]
+        }
+      },
+      {
+        "equivalent": false,
+        "field": "taxes_fees_included_excluded",
+        "note": "country values differ",
+        "values_by_country": {
+          "SG": [
+            "included"
+          ],
+          "US": [
+            "excluded_or_not_included"
+          ]
+        }
+      },
+      {
+        "equivalent": true,
+        "field": "price_basis",
+        "note": "equivalent across countries",
+        "values_by_country": {
+          "SG": [
+            "total_stay"
+          ],
+          "US": [
+            "total_stay"
+          ]
+        }
+      }
+    ],
+    "equivalent": false,
+    "evaluated": true,
+    "methodology_note": "Condition-equivalence gate evaluated cancellation, breakfast, tax/fee inclusion/exclusion, and total-vs-per-night basis from target-block extraction fields. Null values remain explicit and block equivalence when countries differ."
+  },
+  "confidence": 0.9999840620883119,
+  "countries": [
+    "SG",
+    "US"
+  ],
+  "evidence_manifest_path": "F:\\booking\\artifacts\\runs\\grand-luxe-same-offer-x10-20260427T101610Z\\evidence_manifest_20260427T103325962668Z_65435faf.json",
+  "evidence_manifest_sha256": "35d1d6f31501a3986ce079ad621551ec7bfba9dca5045b24d91c1713f07d2c20",
+  "experiment_id": "grand-luxe-same-offer-x10-20260427T101610Z",
+  "fingerprint_controlled": true,
+  "fx_rate_records": [
+    {
+      "captured_at": "2026-04-27T10:33:25.961060Z",
+      "currency_code": "SGD",
+      "in_audit_loop": false,
+      "rate_to_usd": 0.74,
+      "source": "static_offshore_midpoint"
+    },
+    {
+      "captured_at": "2026-04-27T10:33:25.961066Z",
+      "currency_code": "USD",
+      "in_audit_loop": false,
+      "rate_to_usd": 1.0,
+      "source": "static_offshore_midpoint"
+    }
+  ],
+  "generated_at": "2026-04-27T10:33:25.961096Z",
+  "geo_preflight_records": [
+    {
+      "checked_at": "2026-04-27T10:16:14.880198Z",
+      "city": "Singapore",
+      "expected_country": "SG",
+      "http_status_code": 200,
+      "ip": "178.128.86.63",
+      "observed_country": "SG",
+      "passed": true,
+      "preflight_url": "https://lumtest.com/myip.json",
+      "region": "",
+      "response_sha256": "2e777ad597d9358a81f597f169f295fb57f90722146990a85462ba99c638e6f8",
+      "response_time_ms": 3484,
+      "timezone": "Asia/Singapore"
+    },
+    {
+      "checked_at": "2026-04-27T10:16:18.541181Z",
+      "city": "Newark",
+      "expected_country": "US",
+      "http_status_code": 200,
+      "ip": "161.123.90.208",
+      "observed_country": "US",
+      "passed": true,
+      "preflight_url": "https://lumtest.com/myip.json",
+      "region": "NY",
+      "response_sha256": "b30266555bd9c46462e8b437ddee9fe8adc8657b553f878ffa05cf1200f50f46",
+      "response_time_ms": 3658,
+      "timezone": "America/New_York"
+    }
+  ],
+  "is_significant": true,
+  "jitter_disclosed": true,
+  "labels": [
+    "price_disparity"
+  ],
+  "max_abs_mean_difference": 451.3599999999997,
+  "max_abs_median_difference": 451.3599999999997,
+  "methodology_notes": [
+    "Primary inference path: pairwise two-sided Mann-Whitney U on normalized_usd_price values.",
+    "Significance threshold alpha=0.05; labels describe consumer-facing disparity, not legal discrimination.",
+    "Fingerprint is assumed Coordinator-controlled; jitter is dispatch-level metadata only.",
+    "Minimum clean price samples per country for Mann-Whitney U: 5.",
+    "FX preprocessing source: static_offshore_midpoint.",
+    "Target offer-block gate status counts: {'matched': 20}. Null prices from unmatched target blocks are preserved as failed extraction samples.",
+    "SG vs US: mean_delta=-451.3599999999997, median_delta=-451.3599999999997, p=1.593791168806624e-05, confidence=0.9999840620883119, significant=True.",
+    "Tax/fee adjustment layer is informational and conservative: normalized_usd_price remains the primary statistical basis unless the experiment explicitly switches to gross_price_usd_estimate.",
+    "SG: gross_price_usd_estimate values available from visible tax/fee adjustment layer: [5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36].",
+    "US: gross_price_usd_estimate values available from visible tax/fee adjustment layer: [6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95].",
+    "Condition-equivalence gate evaluated cancellation, breakfast, tax/fee inclusion/exclusion, and total-vs-per-night basis from target-block extraction fields. Null values remain explicit and block equivalence when countries differ.",
+    "Condition-equivalence gate is not passed; price deltas must be interpreted with the listed condition/tax/basis caveats.",
+    "Coordinator applied dispatch-only millisecond jitter; canonical fingerprint headers were not changed by jitter.",
+    "Sampling window configured as 2400s; started_at=2026-04-27T10:16:18.545839+00:00.",
+    "Same-offer extraction gate enabled: target_room_title='Grand Luxe Family Queen Room with Sofa Bed'. Samples without a matched target offer block or target-block price remain recorded with null price."
+  ],
+  "n_countries": 2,
+  "n_total_samples": 20,
+  "pairwise_differences": [
+    {
+      "confidence": 0.9999840620883119,
+      "country_a": "SG",
+      "country_b": "US",
+      "is_significant": true,
+      "mean_difference": -451.3599999999997,
+      "median_difference": -451.3599999999997,
+      "p_value": 1.593791168806624e-05,
+      "relative_mean_difference_pct": -7.958584889691355
+    }
+  ],
+  "primary_p_value": 1.593791168806624e-05,
+  "repeated_sampling_used": true,
+  "report_id": "b74b58ec-cdc4-446e-a4e9-800ea7b46e14",
+  "report_sha256": null,
+  "stat_tests": [
+    {
+      "note": "groups=SG,US; two-sided Mann-Whitney U; primary non-parametric inference path; values=normalized_usd_price.",
+      "p_value": 1.593791168806624e-05,
+      "significant": true,
+      "statistic": 100.0,
+      "test_name": "mann_whitney_u"
+    }
+  ],
+  "statistical_summary": {
+    "aggregates": [
+      {
+        "country": "SG",
+        "gross_price_amounts": [
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36
+        ],
+        "gross_price_basis": "gross_price_usd_estimate",
+        "mean_gross_price": 5671.36,
+        "mean_price": 5671.36,
+        "median_gross_price": 5671.36,
+        "median_price": 5671.36,
+        "n_failed": 0,
+        "n_success": 10,
+        "price_amounts": [
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36,
+          5671.36
+        ],
+        "price_basis": "normalized_usd_price",
+        "std_price": 0.0
+      },
+      {
+        "country": "US",
+        "gross_price_amounts": [
+          6000.95,
+          6000.95,
+          6000.95,
+          6000.95,
+          6000.95,
+          6000.95,
+          6000.95,
+          6000.95,
+          6000.95,
+          6000.95
+        ],
+        "gross_price_basis": "gross_price_usd_estimate",
+        "mean_gross_price": 6000.95,
+        "mean_price": 5220.0,
+        "median_gross_price": 6000.95,
+        "median_price": 5220.0,
+        "n_failed": 0,
+        "n_success": 10,
+        "price_amounts": [
+          5220.0,
+          5220.0,
+          5220.0,
+          5220.0,
+          5220.0,
+          5220.0,
+          5220.0,
+          5220.0,
+          5220.0,
+          5220.0
+        ],
+        "price_basis": "normalized_usd_price",
+        "std_price": 0.0
+      }
+    ],
+    "alpha": 0.05,
+    "condition_equivalence": {
+      "blocking_fields": [
+        "taxes_fees_included_excluded"
+      ],
+      "checks": [
+        {
+          "equivalent": true,
+          "field": "cancellation_policy",
+          "note": "equivalent across countries",
+          "values_by_country": {
+            "SG": [
+              "free cancellation before 13 june 2026"
+            ],
+            "US": [
+              "free cancellation before 13 june 2026"
+            ]
+          }
+        },
+        {
+          "equivalent": true,
+          "field": "breakfast_included",
+          "note": "equivalent across countries",
+          "values_by_country": {
+            "SG": [
+              false
+            ],
+            "US": [
+              false
+            ]
+          }
+        },
+        {
+          "equivalent": false,
+          "field": "taxes_fees_included_excluded",
+          "note": "country values differ",
+          "values_by_country": {
+            "SG": [
+              "included"
+            ],
+            "US": [
+              "excluded_or_not_included"
+            ]
+          }
+        },
+        {
+          "equivalent": true,
+          "field": "price_basis",
+          "note": "equivalent across countries",
+          "values_by_country": {
+            "SG": [
+              "total_stay"
+            ],
+            "US": [
+              "total_stay"
+            ]
+          }
+        }
+      ],
+      "equivalent": false,
+      "evaluated": true,
+      "methodology_note": "Condition-equivalence gate evaluated cancellation, breakfast, tax/fee inclusion/exclusion, and total-vs-per-night basis from target-block extraction fields. Null values remain explicit and block equivalence when countries differ."
+    },
+    "countries": [
+      "SG",
+      "US"
+    ],
+    "experiment_id": "grand-luxe-same-offer-x10-20260427T101610Z",
+    "fingerprint_controlled": true,
+    "fx_rate_records": [
+      {
+        "captured_at": "2026-04-27T10:33:25.961060Z",
+        "currency_code": "SGD",
+        "in_audit_loop": false,
+        "rate_to_usd": 0.74,
+        "source": "static_offshore_midpoint"
+      },
+      {
+        "captured_at": "2026-04-27T10:33:25.961066Z",
+        "currency_code": "USD",
+        "in_audit_loop": false,
+        "rate_to_usd": 1.0,
+        "source": "static_offshore_midpoint"
+      }
+    ],
+    "generated_at": "2026-04-27T10:33:25.961067Z",
+    "methodology_notes": [
+      "Primary inference path: pairwise two-sided Mann-Whitney U on normalized_usd_price values.",
+      "Significance threshold alpha=0.05; labels describe consumer-facing disparity, not legal discrimination.",
+      "Fingerprint is assumed Coordinator-controlled; jitter is dispatch-level metadata only.",
+      "Minimum clean price samples per country for Mann-Whitney U: 5.",
+      "FX preprocessing source: static_offshore_midpoint.",
+      "Target offer-block gate status counts: {'matched': 20}. Null prices from unmatched target blocks are preserved as failed extraction samples.",
+      "SG vs US: mean_delta=-451.3599999999997, median_delta=-451.3599999999997, p=1.593791168806624e-05, confidence=0.9999840620883119, significant=True.",
+      "Tax/fee adjustment layer is informational and conservative: normalized_usd_price remains the primary statistical basis unless the experiment explicitly switches to gross_price_usd_estimate.",
+      "SG: gross_price_usd_estimate values available from visible tax/fee adjustment layer: [5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36, 5671.36].",
+      "US: gross_price_usd_estimate values available from visible tax/fee adjustment layer: [6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95, 6000.95]."
+    ],
+    "n_failed_samples": 0,
+    "n_total_samples": 20,
+    "nonparametric_preferred": true,
+    "primary_inference": "mann_whitney_u",
+    "repeated_sampling_used": true,
+    "tests": [
+      {
+        "note": "groups=SG,US; two-sided Mann-Whitney U; primary non-parametric inference path; values=normalized_usd_price.",
+        "p_value": 1.593791168806624e-05,
+        "significant": true,
+        "statistic": 100.0,
+        "test_name": "mann_whitney_u"
+      }
+    ]
+  }
+}

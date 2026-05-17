@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ShadowBuyer Executive Summary EN 2026</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Arial", sans-serif;
+      color: #17202a;
+      background: #f4f7fb;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      page-break-after: always;
+      background: #f8fbff;
+      position: relative;
+      overflow: hidden;
+      padding: 22mm 22mm 18mm;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .cover {
+      background:
+        linear-gradient(135deg, rgba(7, 19, 33, 0.95), rgba(24, 62, 88, 0.96)),
+        radial-gradient(circle at 78% 20%, rgba(42, 201, 255, 0.24), transparent 30%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.5;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      margin-top: 28mm;
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      color: #78d8ff;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 45px;
+      line-height: 1.03;
+      letter-spacing: 0;
+      margin: 0 0 18px;
+      max-width: 650px;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin: 0 0 14px;
+      letter-spacing: 0;
+      color: #102232;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 0 0 8px;
+      color: #1a526d;
+    }
+
+    p {
+      font-size: 12.8px;
+      line-height: 1.72;
+      margin: 0 0 12px;
+    }
+
+    .cover-sub {
+      font-size: 17px;
+      line-height: 1.65;
+      color: #d5ecf7;
+      max-width: 610px;
+    }
+
+    .cover-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: #b7d7e8;
+      font-size: 11px;
+    }
+
+    .logo-mark {
+      width: 60px;
+      height: 60px;
+      border: 1px solid rgba(120, 216, 255, 0.55);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #89e5ff;
+      margin-bottom: 18px;
+    }
+
+    .band {
+      background: #0f2434;
+      color: #e7f6ff;
+      padding: 13px 15px;
+      margin: 20px 0;
+      font-size: 13px;
+      line-height: 1.65;
+      border-left: 4px solid #27b4e8;
+    }
+
+    .topline {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: #4c7f98;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #d8e3eb;
+      border-radius: 6px;
+      padding: 14px;
+      box-shadow: 0 8px 22px rgba(14, 50, 72, 0.06);
+      min-height: 94px;
+    }
+
+    .card strong {
+      display: block;
+      color: #103246;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .card span {
+      display: block;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #475c68;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .flow .node {
+      background: #ffffff;
+      border: 1px solid #cadbe5;
+      border-top: 4px solid #1fa7d7;
+      padding: 13px;
+      min-height: 140px;
+    }
+
+    .node .num {
+      font-size: 22px;
+      color: #1fa7d7;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .mini {
+      font-size: 10.5px;
+      color: #687b86;
+      line-height: 1.55;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #d8e3eb;
+      margin-top: 12px;
+      font-size: 11.2px;
+    }
+
+    th {
+      text-align: left;
+      background: #edf5fa;
+      color: #163446;
+      padding: 9px;
+      border-bottom: 1px solid #d8e3eb;
+    }
+
+    td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #e5edf2;
+      color: #435762;
+      vertical-align: top;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 4px;
+    }
+
+    .pill {
+      border: 1px solid #bad3df;
+      background: #ffffff;
+      color: #23475b;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 10.8px;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      position: absolute;
+      left: 22mm;
+      right: 22mm;
+      bottom: 12mm;
+      color: #82929b;
+      font-size: 9.5px;
+      border-top: 1px solid #d7e3ea;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .metric {
+      background: #102232;
+      color: #eaf7fb;
+      padding: 12px;
+      min-height: 82px;
+      border-radius: 6px;
+    }
+
+    .metric .value {
+      font-size: 20px;
+      font-weight: 800;
+      color: #7be0ff;
+      margin-bottom: 4px;
+    }
+
+    .metric .label {
+      font-size: 10.8px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="grid-bg"></div>
+    <div class="cover-content">
+      <div class="logo-mark">SB</div>
+      <div class="kicker">Executive Summary 2026</div>
+      <h1>ShadowBuyer</h1>
+      <p class="cover-sub">
+        A cross-border OTA price-transparency audit system. ShadowBuyer uses controlled geo-routing, repeated sampling, screenshot-anchored evidence, and hash verification to show how platforms display prices, taxes, fees, and booking conditions across markets.
+      </p>
+    </div>
+    <div class="cover-footer">
+      <div>Prepared for commercial discovery conversations</div>
+      <div>Evidence-first. Screenshot-anchored. Claim-bounded.</div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="topline">01 / Problem</div>
+    <h2>OTA price display is becoming a transparency risk for hotels and consumers</h2>
+    <p>
+      High-ADR hotels increasingly depend on online travel agencies, yet hotel teams often do not know how the same room offer is presented to guests in different countries. A nominally identical rate can look materially different depending on tax disclosure, mandatory fees, promotion framing, cancellation terms, breakfast conditions, currency conversion, and all-in versus fee-split presentation.
+    </p>
+    <div class="band">
+      ShadowBuyer does not sell legal conclusions. It produces verifiable public-page display evidence: what the user saw, what the screenshot captured, what the HTML supported, and how file hashes preserve the audit trail.
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <strong>Hotel Risk</strong>
+        <span>OTA display can affect perceived price competitiveness, direct-booking discussions, channel negotiations, and guest complaints, while hotels lack a repeatable cross-market monitoring layer.</span>
+      </div>
+      <div class="card">
+        <strong>Policy Risk</strong>
+        <span>Junk fees, drip pricing, all-in pricing, and online choice architecture need reproducible audit evidence rather than one-off screenshots.</span>
+      </div>
+      <div class="card">
+        <strong>Evidence Risk</strong>
+        <span>Dynamic pages can contain stale DOM values. When machine-readable data conflicts with rendered visual state, the screenshot must anchor the evidence chain.</span>
+      </div>
+      <div class="card">
+        <strong>Business Risk</strong>
+        <span>Commercial teams need an executive-ready report, not a raw scrape: scope, evidence, differences, limitations, and next actions.</span>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>ShadowBuyer Executive Summary</span><span>Page 2</span>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="topline">02 / Solution</div>
+    <h2>A 1-3-1 audit architecture: controlled, repeated, and traceable</h2>
+    <p>
+      ShadowBuyer uses a 1-3-1 audit spine: one Coordinator controls experiment scope, geo-routing, timing, and canonical request context; up to three Workers collect and render samples; one Reviewer layer extracts observations, compares booking conditions, and produces reports. The goal is not the fastest scrape. The goal is evidence that a revenue, distribution, policy, or advisory team can inspect and trust.
+    </p>
+    <div class="flow">
+      <div class="node">
+        <div class="num">1</div>
+        <h3>Coordinator</h3>
+        <p class="mini">Defines property, offer, countries, timing window, repetitions, and canonical fingerprint. Workers do not mutate identity or trace metadata.</p>
+      </div>
+      <div class="node">
+        <div class="num">3</div>
+        <h3>Workers</h3>
+        <p class="mini">Capture raw HTML, render pages, preserve screenshots, crop target offer blocks, and record failed or retry attempts.</p>
+      </div>
+      <div class="node">
+        <div class="num">1</div>
+        <h3>Reviewer</h3>
+        <p class="mini">Extracts price, tax/fee, condition, and promotion signals; separates displayed, gross-estimate, and base-rate lenses when evidence supports them.</p>
+      </div>
+    </div>
+    <div class="metric-row">
+      <div class="metric"><div class="value">HTML</div><div class="label">Raw source evidence preserved</div></div>
+      <div class="metric"><div class="value">PNG</div><div class="label">Rendered screenshot anchor</div></div>
+      <div class="metric"><div class="value">SHA</div><div class="label">File-level hash verification</div></div>
+      <div class="metric"><div class="value">JSON</div><div class="label">Manifest and report traceability</div></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Control</th>
+          <th>Purpose</th>
+          <th>Client Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Geo preflight</td>
+          <td>Validate requested country views</td>
+          <td>Avoid treating contaminated samples as clean evidence</td>
+        </tr>
+        <tr>
+          <td>Repeated sampling</td>
+          <td>Reduce one-off page volatility</td>
+          <td>Move from screenshot anecdote to audit evidence</td>
+        </tr>
+        <tr>
+          <td>Screenshot anchor</td>
+          <td>Prioritize the user-visible rendered state</td>
+          <td>Let non-technical teams inspect the record</td>
+        </tr>
+        <tr>
+          <td>Hash trail</td>
+          <td>Verify artifacts were not changed after capture</td>
+          <td>Support internal review, advisory work, and reproducibility</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="footer-note">
+      <span>ShadowBuyer Executive Summary</span><span>Page 3</span>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="topline">03 / Deliverables</div>
+    <h2>7-10 day delivery: an executive report plus a verifiable evidence package</h2>
+    <p>
+      ShadowBuyer’s first commercial product is not a self-serve SaaS. It is a scoped audit sprint. The client receives an executive-readable summary, price-transparency findings, tax/fee disclosure notes, screenshot samples, and an evidence checklist. The report explicitly states what can be concluded and what cannot.
+    </p>
+    <div class="two-col">
+      <div class="card">
+        <strong>Executive PDF</strong>
+        <span>Scope, findings, price lenses, tax/fee disclosure, claim boundaries, and recommended next steps.</span>
+      </div>
+      <div class="card">
+        <strong>Hash Verification Report</strong>
+        <span>SHA-256 summary for HTML, screenshots, target crops, manifests, and report artifacts.</span>
+      </div>
+      <div class="card">
+        <strong>Screenshot Appendix</strong>
+        <span>Rendered screenshots and target-offer crops for revenue, distribution, and commercial review.</span>
+      </div>
+      <div class="card">
+        <strong>Structured Evidence Bundle</strong>
+        <span>Report JSON, manifest JSON, extraction summary, and dirty-sample notes under agreed scope.</span>
+      </div>
+    </div>
+    <div class="pill-row">
+      <span class="pill">Displayed Price Lens</span>
+      <span class="pill">Gross-estimate Lens</span>
+      <span class="pill">Base-rate Only When Supported</span>
+      <span class="pill">Country View Comparison</span>
+      <span class="pill">Claim Boundary</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Use Case</th>
+          <th>Audience</th>
+          <th>Boundary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>OTA transparency audit</td>
+          <td>Hotel revenue, distribution, and commercial teams</td>
+          <td>No legal conclusion</td>
+        </tr>
+        <tr>
+          <td>Channel discussion evidence</td>
+          <td>Hotel groups, advisors, owners, operators</td>
+          <td>No platform-wide claim from one scoped audit</td>
+        </tr>
+        <tr>
+          <td>Policy and research material</td>
+          <td>Professors, NGOs, consumer-protection teams</td>
+          <td>Explicit sample, timing, and methodology limits</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="band">
+      Recommended first paid pilot: one hotel, one target offer, three country views, ten repetitions per country, delivered in 7-10 days. Founding diagnostic price: USD 2,500-4,000.
+    </div>
+    <div class="footer-note">
+      <span>ShadowBuyer Executive Summary</span><span>Page 4</span>
+    </div>
+  </section>
+</body>
+</html>
+

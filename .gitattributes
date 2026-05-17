@@ -1,0 +1,12 @@
+# Keep text diffs stable across Windows/macOS/Linux.
+* text=auto eol=lf
+
+# Binary artifacts that should not be line-normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.ico binary
+*.zip binary
+*.gz binary

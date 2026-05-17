@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShadowBuyer 外部分发演示稿</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5b6670;
+      --line: #d9dee2;
+      --paper: #f5f2ec;
+      --panel: #ffffff;
+      --navy: #18384f;
+      --teal: #1f6b63;
+      --gold: #b7872f;
+      --red: #8f3f32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", Arial, sans-serif;
+      line-height: 1.58;
+    }
+    .page {
+      width: 1180px;
+      margin: 0 auto;
+      background: var(--panel);
+      box-shadow: 0 18px 48px rgba(20, 28, 34, 0.14);
+    }
+    .hero {
+      min-height: 520px;
+      padding: 58px 64px 48px;
+      color: #fff;
+      background:
+        linear-gradient(rgba(14, 31, 42, 0.78), rgba(14, 31, 42, 0.68)),
+        url("file:///F:/booking/artifacts/runs/capella-diagnostic-smoke-20260428T125503Z/SG/535fec12-82b7-420c-8d68-79db431783d4.target_block.png");
+      background-size: cover;
+      background-position: top center;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 42px;
+      align-items: end;
+    }
+    .kicker {
+      color: #f2d38b;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: 0;
+      margin: 0 0 20px;
+    }
+    .hero p {
+      font-size: 22px;
+      margin: 0;
+      max-width: 720px;
+    }
+    .metrics {
+      display: grid;
+      gap: 12px;
+    }
+    .metric {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      padding: 16px 18px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+    .metric span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255,255,255,0.84);
+      font-size: 14px;
+    }
+    section {
+      padding: 42px 64px;
+      border-bottom: 1px solid var(--line);
+      break-inside: avoid;
+    }
+    h2 {
+      font-size: 28px;
+      margin: 0 0 18px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 19px;
+      margin: 22px 0 8px;
+      letter-spacing: 0;
+    }
+    p { margin: 0 0 12px; }
+    .lead {
+      max-width: 930px;
+      color: #2d3942;
+      font-size: 20px;
+    }
+    .script {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 18px;
+    }
+    .card h3 { margin-top: 0; color: var(--navy); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 10px;
+      font-size: 15px;
+    }
+    th, td {
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 10px;
+      vertical-align: top;
+    }
+    th {
+      background: #edf3f4;
+      color: #24343d;
+    }
+    .num { text-align: right; white-space: nowrap; }
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .good { color: var(--teal); font-weight: 700; }
+    .warn { color: var(--red); font-weight: 700; }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin: 6px 0; }
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: #f9fafb;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: 158px;
+      object-fit: cover;
+      object-position: top left;
+    }
+    figcaption {
+      padding: 9px 11px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: #f4f7f8;
+      padding: 5px 8px;
+      margin: 4px 5px 4px 0;
+      font-size: 13px;
+    }
+    .product {
+      background: #f8fbfb;
+      border-left: 5px solid var(--teal);
+      padding: 18px 20px;
+      font-size: 19px;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f2f4f6;
+      padding: 2px 5px;
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; box-shadow: none; }
+      .hero { min-height: 430px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <div class="kicker">ShadowBuyer · OTA Transparency Audit Sprint</div>
+        <h1>看清 Booking.com 如何向不同国家客人展示同一个酒店 offer</h1>
+        <p>受控国家视角、截图锚定、HTML 留痕、目标房型截取、hash、manifest、报告和重复采样。不是比价工具，也不是法律结论，是可复核的 OTA 展示证据包。</p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>Capella SG/US/GB x1</strong><span>3/3 clean diagnostic，锁定同一个 Booking.com villa offer</span></div>
+        <div class="metric"><strong>Grand Luxe x10</strong><span>SG / US / GB，30/30 clean，已跑通重复采样</span></div>
+        <div class="metric"><strong>7-10 天 Sprint</strong><span>先卖审计冲刺服务，不卖 SaaS，不卖法律结论</span></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>一句话</h2>
+      <p class="lead">ShadowBuyer 审计的是 OTA 展示，而不是酒店库存本身。我们想知道：同一家酒店、同一个房型、同一组入住条件，在 Booking.com 上给新加坡、美国、英国用户看到的价格、税费和预订条件是否一样。</p>
+    </section>
+
+    <section>
+      <h2>最短演示脚本</h2>
+      <div class="script">
+        <div class="card">
+          <h3>开场</h3>
+          <p>ShadowBuyer 审计的是 OTA 展示，而不是酒店库存本身。同一家酒店、同一个房型，在 Booking.com 上给 SG / US / GB 用户看到的价格、税费和条件是否一样？</p>
+        </div>
+        <div class="card">
+          <h3>案例</h3>
+          <p>Capella Singapore 的诊断样本采集同一个 Booking.com villa offer。三个国家视角都是 clean evidence，保留 HTML、截图、目标房型截图和 hash。</p>
+        </div>
+        <div class="card">
+          <h3>能力</h3>
+          <p>系统可以做 geo preflight、受控 fingerprint、重复采样、target room block extraction、price-integrity hash、manifest、报告和非参数统计。</p>
+        </div>
+        <div class="card">
+          <h3>收束</h3>
+          <p>第一轮商业化卖 7-10 天 audit sprint，帮酒店或顾问拿到一套可复核的 OTA 展示证据包。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>为什么值得看</h2>
+      <div class="grid-2">
+        <div>
+          <p>酒店通常知道自己的官网价格，但不一定知道 OTA 在不同国家视角下如何包装同一个 offer。</p>
+          <ul>
+            <li>displayed price 是否因国家视角不同而变化</li>
+            <li>税费是 included、excluded，还是延后展示</li>
+            <li>gross estimate 与 displayed price 是否指向不同结论</li>
+            <li>取消、早餐、付款、促销文案是否一致</li>
+          </ul>
+        </div>
+        <div class="product">
+          真正的问题不是先判断“谁对谁错”，而是先拿到一套可复核证据：OTA 到底如何向不同国家的客人展示你的产品。
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Capella Singapore 诊断案例</h2>
+      <table>
+        <tr><th>字段</th><th>状态</th></tr>
+        <tr><td>OTA / 酒店</td><td>Booking.com / Capella Singapore</td></tr>
+        <tr><td>目标房型</td><td>One-Bedroom Villa with Private Pool</td></tr>
+        <tr><td>国家视角</td><td>SG / US / GB</td></tr>
+        <tr><td>clean captures</td><td><span class="good">3/3</span></td></tr>
+        <tr><td>保留证据</td><td>HTML、full screenshot、target room crop、hash</td></tr>
+      </table>
+      <table>
+        <tr><th>国家视角</th><th class="num">展示价格</th><th class="num">USD 标准化</th><th class="num">Gross estimate</th><th>税费展示</th></tr>
+        <tr><td>SG</td><td class="num">S$ 4,352.04</td><td class="num">USD 3,220.51</td><td class="num">USD 3,220.51</td><td>includes taxes and charges</td></tr>
+        <tr><td>US</td><td class="num">$2,907</td><td class="num">USD 2,907.00</td><td class="num">USD 3,168.63</td><td>visible included / excluded fee structure</td></tr>
+        <tr><td>GB</td><td class="num">£2,337</td><td class="num">USD 3,213.61</td><td class="num">USD 3,213.61</td><td>includes taxes and charges</td></tr>
+      </table>
+      <div class="screens">
+        <figure>
+          <img src="file:///F:/booking/artifacts/runs/capella-diagnostic-smoke-20260428T125503Z/SG/535fec12-82b7-420c-8d68-79db431783d4.target_block.png" alt="Capella SG target block">
+          <figcaption>SG target block crop</figcaption>
+        </figure>
+        <figure>
+          <img src="file:///F:/booking/artifacts/runs/capella-diagnostic-smoke-20260428T125503Z/US/ad4ce10b-2d88-472a-a03d-c8163707ce70.target_block.png" alt="Capella US target block">
+          <figcaption>US target block crop</figcaption>
+        </figure>
+        <figure>
+          <img src="file:///F:/booking/artifacts/runs/capella-diagnostic-smoke-20260428T125503Z/GB/67a041f7-7990-4b04-bb01-a0868d0f6e89.target_block.png" alt="Capella GB target block">
+          <figcaption>GB target block crop</figcaption>
+        </figure>
+      </div>
+      <p class="note"><span class="warn">边界：</span>这是 x1 diagnostic，用来展示初始信号和系统能力；更强的结论需要重复采样和更完整的方法审查。</p>
+    </section>
+
+    <section>
+      <h2>优质 OTA 数据资源能力</h2>
+      <p class="lead">ShadowBuyer 不是只能拿“短平快”的页面价格。它真正有价值的地方，是能把 Booking.com 上原本分散、动态、难复核的展示信息，转成高质量、结构化、可复核的数据资源。</p>
+      <p>理论上，只要 Booking.com 页面能在目标条件下向用户展示，ShadowBuyer 就可以把它纳入审计范围，并按证据链标准采集。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>可以采集</h3>
+          <ul>
+            <li>指定酒店 URL、入住/退房日期、人数、房间数</li>
+            <li>指定国家视角，例如 SG / US / GB</li>
+            <li>指定目标房型或 rate block</li>
+            <li>原始 HTML、最终渲染截图、目标房型截图</li>
+            <li>displayed / gross / base lens</li>
+            <li>税费、取消、早餐、促销、付款条件和 retry metadata</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>证据链能力</h3>
+          <ul>
+            <li>geo preflight，防止国家视角污染</li>
+            <li>受控 fingerprint，Worker 不自行生成 headers</li>
+            <li>price-integrity hash、manifest、报告和统计摘要</li>
+            <li>重复样本可做 Mann-Whitney / Kruskal-Wallis 等非参数统计</li>
+            <li>字段不可见或证据不足时输出 null，不猜</li>
+          </ul>
+        </div>
+      </div>
+      <h3>能沉淀成什么数据资产</h3>
+      <div class="grid-3">
+        <div class="card"><h3>展示结构</h3><p>同一酒店在不同国家视角下的 OTA 展示结构，而不是单点价格。</p></div>
+        <div class="card"><h3>条件差异</h3><p>同一房型在不同市场中的价格、税费、取消、早餐、付款条件差异。</p></div>
+        <div class="card"><h3>价格镜头</h3><p>displayed / gross / base 三个价格镜头的可复核记录。</p></div>
+        <div class="card"><h3>重复样本</h3><p>多次采样后的稳定差异、偶发差异和 dirty sample 记录。</p></div>
+        <div class="card"><h3>复盘底稿</h3><p>可被酒店管理层、收益管理顾问、政策研究者继续复盘的数据底稿。</p></div>
+        <div class="card"><h3>可扩展资产</h3><p>可扩展到更多酒店、日期窗口、国家视角和 OTA 展示字段。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>已跑通的强样例：Grand Luxe x10</h2>
+      <table>
+        <tr><th>字段</th><th>结果</th></tr>
+        <tr><td>国家视角 / 样本</td><td>SG / US / GB，<span class="good">30/30 clean</span></td></tr>
+        <tr><td>target offer block</td><td>30/30 matched</td></tr>
+        <tr><td>证据校验</td><td>full screenshots、target-block crops、price-integrity hashes verified</td></tr>
+        <tr><td>统计路径</td><td>Mann-Whitney pairwise tests</td></tr>
+      </table>
+      <p>这说明 ShadowBuyer 具备重复采样、同房型锁定、跨国家视角、视觉证据校验、统计审查和报告输出的组合能力。</p>
+    </section>
+
+    <section>
+      <h2>核心竞争力</h2>
+      <div class="grid-3">
+        <div class="card"><h3>不是爬价格</h3><p>是把价格绑定回国家视角、HTML、截图、目标房型截图、hash、manifest 和报告。</p></div>
+        <div class="card"><h3>截图锚定</h3><p>OTA 争议关心的是客人看到什么。最终渲染截图是视觉锚点。</p></div>
+        <div class="card"><h3>锁定同一 offer</h3><p>target room block extraction 避免把不同房型误当成同一产品。</p></div>
+        <div class="card"><h3>多价格镜头</h3><p>displayed、gross、base 分开报告，证据不足时保持 null。</p></div>
+        <div class="card"><h3>重复采样</h3><p>bounded window 内多国家 x10 采样，区分偶然信号与稳定展示差异。</p></div>
+        <div class="card"><h3>边界清楚</h3><p>聚焦 transparency asymmetry，把结论限定在证据能够支持的范围内。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第一轮商业化产品</h2>
+      <div class="product">
+        OTA Transparency Audit Sprint：7-10 天审计冲刺，帮酒店或顾问拿到一套可复核的 OTA 展示证据包。
+      </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <h3>典型交付</h3>
+          <ul>
+            <li>1 个 OTA</li>
+            <li>1-3 个目标酒店 / 房型 / 日期组合</li>
+            <li>3 个国家视角</li>
+            <li>截图支持的 evidence package</li>
+            <li>管理层摘要、方法边界和 evidence index</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>适合场景</h3>
+          <ul>
+            <li>酒店内部 OTA 展示透明度审计</li>
+            <li>收益管理和分销团队渠道复盘</li>
+            <li>顾问项目中的独立证据包</li>
+            <li>direct booking / OTA parity 讨论前的事实底稿</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>联系方式</h2>
+      <div class="product">
+        如果你对酒店 OTA 展示审计、Booking.com country-view diagnostic、或第一轮 audit sprint 感兴趣，可以联系：
+      </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card"><h3>邮箱</h3><p>adragon@alantern.com</p></div>
+        <div class="card"><h3>微信</h3><p>mlj13416017656</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
