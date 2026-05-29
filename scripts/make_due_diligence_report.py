@@ -21,7 +21,7 @@ if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
 
-DEFAULT_ARTIFACTS_ROOT = Path("F:/booking/artifacts")
+DEFAULT_ARTIFACTS_ROOT = Path("artifacts")
 
 
 def build_due_diligence_report(

@@ -22,6 +22,37 @@ from shadowbuyer.models.request import CanonicalRequestContext, TargetRequest
 from shadowbuyer.storage.evidence import EvidenceManager, sha256_bytes
 
 
+def test_hackathon_country_probe_allows_four_workers() -> None:
+    config = _config(countries=["US", "SG", "GB", "DE"])
+    config.max_workers = 4
+
+    coordinator = Coordinator(
+        workers=[_TimedWorker(slow_country="none") for _ in range(4)],  # type: ignore[list-item]
+        extraction_reviewer=_NoopReviewer(),  # type: ignore[arg-type]
+        audit_reviewer=_NoopAuditReviewer(),  # type: ignore[arg-type]
+        neo4j_loader=_NoopLoader(),  # type: ignore[arg-type]
+        evidence_manager=EvidenceManager(Path("unused")),
+    )
+
+    coordinator._validate_topology(config)
+
+
+def test_hackathon_country_probe_rejects_more_than_four_workers() -> None:
+    with pytest.raises(ValueError):
+        ExperimentConfig(
+            experiment_id="exp-too-many-workers",
+            target_url_template="https://example.com/{country}",
+            countries=["US"],
+            repetitions_per_country=1,
+            sampling_window_seconds=1,
+            fingerprint_profile=FingerprintProfile(
+                user_agent="ReviewTest/1.0",
+                accept_language="en-US",
+            ),
+            max_workers=5,
+        )
+
+
 def _config(
     *,
     experiment_id: str = "exp-review",

@@ -52,8 +52,8 @@ class Coordinator(BaseCoordinator):
         super().__init__(agent_id or coordinator_id or "coordinator")
         if not workers:
             raise ValueError("Coordinator requires at least one BookingWorker")
-        if len(workers) > 3:
-            raise ValueError("1-3-1 topology allows at most 3 active workers")
+        if len(workers) > 4:
+            raise ValueError("Coordinator allows at most 4 active workers")
         self._workers = list(workers)
         self._extraction_reviewer = extraction_reviewer
         self._audit_reviewer = audit_reviewer
@@ -253,7 +253,7 @@ class Coordinator(BaseCoordinator):
         config: ExperimentConfig,
     ) -> list[CaptureEvidence]:
         # CEO 学习点：Semaphore 就像操作系统里的并发闸门。
-        # 它限制同一时刻最多只有 max_workers 个 Worker 在跑，保护 1-3-1 拓扑。
+        # 它限制同一时刻最多只有 max_workers 个 Worker 在跑，保护受控并发。
         semaphore = asyncio.Semaphore(min(len(self._workers), config.max_workers))
 
         async def run_one(index: int, request: TargetRequest) -> CaptureEvidence:
@@ -403,8 +403,8 @@ class Coordinator(BaseCoordinator):
             logger.warning("Failed to append graph audit event %s: %s", event_type, exc)
 
     def _validate_topology(self, config: ExperimentConfig) -> None:
-        if config.max_workers > 3:
-            raise ValueError("ExperimentConfig.max_workers must preserve 1-3-1 <= 3")
+        if config.max_workers > 4:
+            raise ValueError("ExperimentConfig.max_workers must be <= 4")
         if len(self._workers) > config.max_workers:
             logger.info(
                 "Coordinator has %d workers; limiting active concurrency to %d",

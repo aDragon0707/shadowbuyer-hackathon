@@ -59,7 +59,7 @@ class BookingWorker(BaseWorker):
         worker_id: str | None = None,
         screenshot_dir: Path | None = None,
         renderer_timeout_ms: int = 30_000,
-        artifacts_root: Path = Path("F:/booking/artifacts"),
+        artifacts_root: Path = Path("artifacts"),
         retry_attempts: int = 0,
         retry_backoff_seconds: float = 0.0,
     ) -> None:

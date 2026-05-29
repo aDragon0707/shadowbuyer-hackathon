@@ -65,7 +65,7 @@ class BrowserBackedFetchClient:
 
 async def run_smoke(
     target_url: str = "https://www.booking.com/",
-    artifacts_root: Path = Path("F:/booking/artifacts"),
+    artifacts_root: Path = Path("artifacts"),
     country: str = "US",
     timeout_ms: int = 30_000,
 ) -> dict:
@@ -127,7 +127,7 @@ async def run_smoke(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--target-url", default="https://www.booking.com/")
-    parser.add_argument("--artifacts-root", default="F:/booking/artifacts")
+    parser.add_argument("--artifacts-root", default="artifacts")
     parser.add_argument("--country", default="US")
     parser.add_argument("--timeout-ms", type=int, default=30_000)
     args = parser.parse_args()

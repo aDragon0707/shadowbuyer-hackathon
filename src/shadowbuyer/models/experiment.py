@@ -153,7 +153,12 @@ class ExperimentConfig(BaseModel):
     fingerprint_profile: FingerprintProfile
     jitter_policy: JitterPolicy = Field(default_factory=JitterPolicy)
     screenshot_policy: ScreenshotPolicy = Field(default_factory=ScreenshotPolicy)
-    max_workers: int = Field(3, ge=1, le=3, description="1-3-1 topology worker cap.")
+    max_workers: int = Field(
+        3,
+        ge=1,
+        le=4,
+        description="Active worker cap; hackathon country probes may use up to 4.",
+    )
     notes: str = Field("", description="Methodology notes attached to the run.")
     target_room_title: str | None = Field(
         None,

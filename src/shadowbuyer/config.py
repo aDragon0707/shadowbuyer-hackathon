@@ -93,8 +93,9 @@ class Settings(BaseSettings):
     neo4j_password: str = Field("", alias="NEO4J_PASSWORD")
     neo4j_database: str = Field("neo4j", alias="NEO4J_DATABASE")
 
-    # Concurrency and rate limiting. The default worker count preserves 1-3-1.
-    worker_count: int = Field(3, ge=1, le=3, alias="WORKER_COUNT")
+    # Concurrency and rate limiting. Defaults stay conservative; hackathon
+    # country probes may fan out to four workers.
+    worker_count: int = Field(3, ge=1, le=4, alias="WORKER_COUNT")
     max_concurrent_requests: int = Field(3, ge=1, alias="MAX_CONCURRENT_REQUESTS")
     requests_per_second: float = Field(1.0, gt=0, alias="REQUESTS_PER_SECOND")
     request_timeout_seconds: float = Field(45.0, gt=0, alias="REQUEST_TIMEOUT_SECONDS")
@@ -124,20 +125,32 @@ class Settings(BaseSettings):
     llm_model: str = Field("claude-sonnet-4-6", alias="LLM_MODEL")
     llm_temperature: float = Field(0.0, ge=0.0, le=2.0, alias="LLM_TEMPERATURE")
     llm_max_tokens: int = Field(512, ge=1, alias="LLM_MAX_TOKENS")
+    screenshot_ai_provider: str = Field("disabled", alias="SCREENSHOT_AI_PROVIDER")
+    screenshot_ai_model: str = Field("", alias="SCREENSHOT_AI_MODEL")
+    screenshot_ai_base_url: str = Field("", alias="SCREENSHOT_AI_BASE_URL")
+    screenshot_ai_api_key: str = Field(
+        "",
+        validation_alias=AliasChoices("SCREENSHOT_AI_API_KEY", "VISION_API_KEY"),
+        description=(
+            "Optional visual reviewer API key. Never required for offline replay "
+            "and never printed by readiness checks."
+        ),
+    )
+    screenshot_ai_enabled: bool = Field(False, alias="SCREENSHOT_AI_ENABLED")
 
     # Evidence artifact paths.
     evidence_dir: Path = Field(
-        Path("F:/booking/artifacts"),
+        Path("artifacts"),
         alias="EVIDENCE_DIR",
         description="Canonical evidence artifact root.",
     )
     artifacts_root: Path = Field(
-        Path("F:/booking/artifacts"),
+        Path("artifacts"),
         alias="ARTIFACTS_ROOT",
         description="Compatibility alias for evidence_dir used by existing code.",
     )
     audit_log_path: Path = Field(
-        Path("F:/booking/artifacts/audit-log/audit.jsonl"),
+        Path("artifacts/audit-log/audit.jsonl"),
         alias="AUDIT_LOG_PATH",
         description="Append-only JSONL audit log path.",
     )

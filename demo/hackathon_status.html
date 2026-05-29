@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShadowBuyer Hackathon Status</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: oklch(22% 0.018 235);
+      --muted: oklch(48% 0.018 235);
+      --paper: oklch(97% 0.009 235);
+      --panel: oklch(99% 0.006 235);
+      --line: oklch(86% 0.014 235);
+      --green: oklch(58% 0.145 155);
+      --green-soft: oklch(93% 0.055 155);
+      --blue: oklch(53% 0.13 246);
+      --blue-soft: oklch(92% 0.048 246);
+      --amber: oklch(67% 0.15 72);
+      --amber-soft: oklch(94% 0.055 72);
+      --red: oklch(55% 0.16 28);
+      --red-soft: oklch(94% 0.045 28);
+      --violet: oklch(49% 0.12 300);
+      --violet-soft: oklch(93% 0.044 300);
+      --shadow: 0 24px 70px oklch(32% 0.03 235 / 0.10);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, oklch(96% 0.011 235), var(--paper) 34%, oklch(95% 0.012 155));
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 36px 0 52px;
+    }
+
+    .topbar, .brand, .footer {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      padding: 12px 0 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .brand {
+      justify-content: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--blue);
+      font-weight: 800;
+      box-shadow: 0 8px 24px oklch(35% 0.04 235 / 0.08);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(310px, 0.75fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy { padding: 42px 0 34px; }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 760;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      max-width: 690px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.62;
+    }
+
+    .status-panel, .metric, .lane, .step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .status-panel {
+      padding: 24px;
+      box-shadow: var(--shadow);
+      align-self: end;
+    }
+
+    .status-panel h2, .section h2 {
+      margin: 0;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .score {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .ring {
+      width: 104px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at center, var(--panel) 56%, transparent 57%), conic-gradient(var(--green) 0 72%, var(--line) 72% 100%);
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 820;
+    }
+
+    .score p, .task p, .step p, .metric span {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.52;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      font-size: 13px;
+      color: var(--muted);
+      background: oklch(98% 0.008 235);
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 28px 0 0;
+    }
+
+    .metric {
+      padding: 18px;
+      min-height: 128px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .metric span, .task p, .step p { font-size: 14px; }
+
+    .section {
+      margin-top: 34px;
+      padding-top: 8px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .lane { overflow: hidden; }
+
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lane-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .lane-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tasks { display: grid; }
+
+    .task {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 14px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .task:last-child { border-bottom: 0; }
+
+    .tag {
+      width: fit-content;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .done { color: oklch(34% 0.09 155); background: var(--green-soft); }
+    .verify { color: oklch(36% 0.095 246); background: var(--blue-soft); }
+    .next { color: oklch(43% 0.105 72); background: var(--amber-soft); }
+    .risk { color: oklch(38% 0.12 28); background: var(--red-soft); }
+    .track { color: oklch(35% 0.105 300); background: var(--violet-soft); }
+
+    .task h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .step {
+      min-height: 168px;
+      padding: 18px;
+    }
+
+    .step b {
+      color: var(--blue);
+      display: block;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    code {
+      color: var(--ink);
+      background: oklch(94% 0.012 235);
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 920px) {
+      main { width: min(100% - 24px, 760px); }
+      .hero, .board, .timeline { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .topbar, .footer { display: grid; }
+      .grid { grid-template-columns: 1fr; }
+      .score, .task { grid-template-columns: 1fr; }
+      .hero-copy { padding-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">SB</div>
+        <div>&#x9ED1;&#x5BA2;&#x677E;&#x8FDB;&#x5EA6;&#x770B;&#x677F;</div>
+      </div>
+      <div>&#x66F4;&#x65B0;&#xFF1A;2026-05-24&#xFF0C;Asia/Shanghai</div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Bright Data Web Data UNLOCKED Hackathon</p>
+        <h1>&#x6280;&#x672F;&#x4E0A;&#x4E0D;&#x662F;&#x6CA1;&#x6709;&#x4E1C;&#x897F;&#xFF0C;&#x662F;&#x8FD8;&#x5DEE;&#x4E00;&#x5C42; live &#x9A8C;&#x8BC1;&#x548C;&#x6F14;&#x793A;&#x95ED;&#x73AF;&#x3002;</h1>
+        <p class="subhead">
+          &#x4EE3;&#x7801;&#x94FE;&#x8DEF;&#x3001;&#x79BB;&#x7EBF; replay&#x3001;&#x8BC1;&#x636E;&#x5305;&#x3001;&#x6587;&#x6863;&#x53D9;&#x4E8B;&#x5DF2;&#x7ECF;&#x6709;&#x4E86;&#x3002;&#x73B0;&#x5728;&#x6700;&#x5927;&#x6280;&#x672F;&#x7F3A;&#x53E3;&#x662F;&#xFF1A;Bright Data &#x51ED;&#x8BC1;&#x6CA1;&#x88AB;&#x52A0;&#x8F7D;&#x5230;&#x672C;&#x4ED3;&#xFF0C;&#x8FD8;&#x6CA1;&#x5728;&#x9ED1;&#x5BA2;&#x677E;&#x4ED3;&#x8DD1;&#x8FC7;&#x4E00;&#x6B21;&#x65B0;&#x7684; live smoke&#x3002;
+        </p>
+      </div>
+
+      <aside class="status-panel">
+        <h2>&#x6280;&#x672F;&#x51C6;&#x5907;&#x5EA6;</h2>
+        <div class="score">
+          <div class="ring">70%</div>
+          <p>
+            &#x51B7;&#x5BA1;&#x540E;&#x7ED3;&#x8BBA;&#xFF1A;&#x4E0D;&#x7F3A;&#x5927;&#x67B6;&#x6784;&#xFF0C;&#x7F3A;&#x7684;&#x662F; Bright Data live &#x8BC1;&#x660E;&#x548C;&#x8BC4;&#x59D4;&#x80FD;&#x4E00;&#x773C;&#x770B;&#x61C2;&#x7684; demo &#x95ED;&#x73AF;&#x3002;
+          </p>
+        </div>
+        <div class="pills">
+          <span class="pill">Track 1 Agent</span>
+          <span class="pill">Track 2 Intelligence</span>
+          <span class="pill">Track 3 Infrastructure</span>
+          <span class="pill">&#x9152;&#x5E97; + &#x76D1;&#x7BA1;</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid" aria-label="metrics">
+      <div class="metric">
+        <strong>91</strong>
+        <span>pytest &#x901A;&#x8FC7;&#x6570;&#x3002;&#x65B0;&#x589E; replay &#x6D4B;&#x8BD5;&#x548C;&#x672C;&#x4ED3; src &#x8DEF;&#x5F84;&#x4FDD;&#x62A4;&#x3002;</span>
+      </div>
+      <div class="metric">
+        <strong>20/20</strong>
+        <span>&#x793A;&#x4F8B;&#x8BC1;&#x636E;&#x79BB;&#x7EBF; replay &#x4E3A; clean&#xFF0C;&#x5E76;&#x5E26;&#x76EE;&#x6807;&#x62A5;&#x4EF7;&#x5757;&#x89C6;&#x89C9;&#x88C1;&#x526A;&#x3002;</span>
+      </div>
+      <div class="metric">
+        <strong>3</strong>
+        <span>&#x5DF2;&#x6620;&#x5C04;&#x4E09;&#x4E2A;&#x5B98;&#x65B9;&#x8D5B;&#x9053;&#xFF1A;Agent&#x3001;Intelligence&#x3001;Infrastructure&#x3002;</span>
+      </div>
+      <div class="metric">
+        <strong>0</strong>
+        <span>&#x5F53;&#x524D;&#x8FDB;&#x7A0B;&#x73AF;&#x5883;&#x91CC;&#x68C0;&#x6D4B;&#x5230;&#x7684; Bright Data &#x51ED;&#x8BC1;&#x6570;&#x91CF;&#x3002;</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>&#x5DF2;&#x5B8C;&#x6210;</h2>
+      <div class="board">
+        <div class="lane">
+          <div class="lane-header">
+            <h3>&#x5DE5;&#x7A0B;&#x4FA7;</h3>
+            <span>&#x672C;&#x5730;&#x5DF2;&#x9A8C;&#x8BC1;</span>
+          </div>
+          <div class="tasks">
+            <article class="task"><span class="tag done">&#x5B8C;&#x6210;</span><div><h4>Replay CLI</h4><p><code>python scripts/replay_demo.py</code> &#x53EF;&#x4EE5;&#x5728;&#x6CA1;&#x6709; live Bright Data &#x51ED;&#x8BC1;&#x65F6;&#x5C55;&#x793A;&#x8BC1;&#x636E;&#x94FE;&#x3002;</p></div></article>
+            <article class="task"><span class="tag done">&#x5B8C;&#x6210;</span><div><h4>&#x8DEF;&#x5F84;&#x5B89;&#x5168;</h4><p>&#x9ED8;&#x8BA4;&#x8F93;&#x51FA;&#x5DF2;&#x6539;&#x4E3A;&#x672C;&#x4ED3; <code>artifacts/</code>&#xFF0C;&#x4E0D;&#x518D;&#x5199;&#x56DE;&#x7814;&#x7A76;&#x4ED3;&#x3002;</p></div></article>
+            <article class="task"><span class="tag verify">&#x5DF2;&#x9A8C;&#x8BC1;</span><div><h4>&#x6D4B;&#x8BD5;&#x9694;&#x79BB;</h4><p><code>tests/conftest.py</code> &#x5F3A;&#x5236;&#x4F18;&#x5148;&#x4F7F;&#x7528;&#x672C;&#x4ED3; <code>src/</code>&#xFF0C;&#x907F;&#x514D;&#x8BEF;&#x5BFC;&#x5165; <code>F:\booking</code>&#x3002;</p></div></article>
+            <article class="task"><span class="tag verify">&#x5DF2;&#x9A8C;&#x8BC1;</span><div><h4>&#x56DE;&#x5F52;&#x68C0;&#x67E5;</h4><p>Replay &#x547D;&#x4EE4;&#x3001;pytest&#x3001;compileall &#x90FD;&#x901A;&#x8FC7;&#x3002;</p></div></article>
+          </div>
+        </div>
+
+        <div class="lane">
+          <div class="lane-header">
+            <h3>&#x6587;&#x6863;&#x4FA7;</h3>
+            <span>&#x5DF2;&#x540C;&#x6B65;</span>
+          </div>
+          <div class="tasks">
+            <article class="task"><span class="tag done">&#x5B8C;&#x6210;</span><div><h4>README</h4><p>&#x5DF2;&#x540C;&#x6B65;&#x4E09;&#x8D5B;&#x9053;&#x3001;&#x56DB;&#x4E2A;&#x8BC4;&#x5206;&#x9879;&#x3001;&#x9152;&#x5E97; + &#x76D1;&#x7BA1;&#x53D9;&#x4E8B;&#x3002;</p></div></article>
+            <article class="task"><span class="tag done">&#x5B8C;&#x6210;</span><div><h4>HACKATHON_STRATEGY</h4><p>&#x5DF2;&#x52A0;&#x5165;&#x5B98;&#x65B9;&#x63D0;&#x4EA4;&#x8D44;&#x4EA7;&#x548C;&#x8BC4;&#x5206;&#x6620;&#x5C04;&#x3002;</p></div></article>
+            <article class="task"><span class="tag done">&#x5B8C;&#x6210;</span><div><h4>TECHNICAL_GAPS</h4><p>&#x65B0;&#x589E;&#x6280;&#x672F;&#x7F3A;&#x53E3;&#x6E05;&#x5355;&#xFF0C;&#x628A; P0/P1/P2 &#x5206;&#x5F00;&#x3002;</p></div></article>
+            <article class="task"><span class="tag done">&#x5B8C;&#x6210;</span><div><h4>PRE_MORTEM_REVIEW</h4><p>&#x65B0;&#x589E;&#x8D5B;&#x524D;&#x51B7;&#x5BA1;&#xFF1A;&#x5931;&#x8D25;&#x6A21;&#x5F0F;&#x3001;&#x865A;&#x5047;&#x5B89;&#x5168;&#x611F;&#x3001;&#x505C;&#x6B62;&#x89C4;&#x5219;&#x3002;</p></div></article>
+            <article class="task"><span class="tag track">&#x5DF2;&#x5BF9;&#x9F50;</span><div><h4>&#x5B98;&#x65B9;&#x89C4;&#x5219;</h4><p>&#x5DF2;&#x4ECE;&#x53EA;&#x8BB2; Agent &#x4FEE;&#x6B63;&#x4E3A; Track 1 + Track 2 + Track 3 &#x7EC4;&#x5408;&#x3002;</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>&#x6280;&#x672F;&#x8FD8;&#x5DEE;&#x4EC0;&#x4E48;</h2>
+      <div class="board">
+        <div class="lane">
+          <div class="lane-header">
+            <h3>P0 &#x5FC5;&#x987B;&#x8865;</h3>
+            <span>&#x5426;&#x5219; live demo &#x4E0D;&#x7A33;</span>
+          </div>
+          <div class="tasks">
+            <article class="task"><span class="tag risk">&#x963B;&#x585E;</span><div><h4>Bright Data &#x51ED;&#x8BC1;</h4><p><code>F:\shadowbuyer-hackathon\.env</code> &#x8FD8;&#x4E0D;&#x5B58;&#x5728;&#x3002;&#x9700;&#x8981;&#x4ECE; <code>F:\booking\.env</code> &#x52A0;&#x8F7D;&#xFF0C;&#x4E14;&#x4E0D;&#x80FD;&#x6253;&#x5370; secret&#x3002;</p></div></article>
+            <article class="task"><span class="tag next">&#x5F85;&#x505A;</span><div><h4>Fresh live smoke</h4><p>&#x51ED;&#x8BC1;&#x52A0;&#x8F7D;&#x540E;&#xFF0C;&#x5728;&#x672C;&#x4ED3;&#x8DD1; US-only smoke&#xFF0C;&#x786E;&#x8BA4; preflight&#x3001;capture&#x3001;manifest&#x3001;report &#x90FD;&#x843D;&#x5230;&#x672C;&#x5730; artifacts&#x3002;</p></div></article>
+            <article class="task"><span class="tag next">&#x5F85;&#x505A;</span><div><h4>Demo application URL</h4><p>&#x9700;&#x8981; <code>demo/index.html</code> &#x6216;&#x9759;&#x6001;&#x6258;&#x7BA1;&#x9875;&#x9762;&#xFF0C;&#x73B0;&#x5728;&#x8FD9;&#x4E2A;&#x9875;&#x9762;&#x53EA;&#x662F;&#x5185;&#x90E8;&#x8FDB;&#x5EA6;&#x770B;&#x677F;&#x3002;</p></div></article>
+          </div>
+        </div>
+
+        <div class="lane">
+          <div class="lane-header">
+            <h3>P1 &#x63D0;&#x9AD8;&#x80DC;&#x7387;</h3>
+            <span>&#x6709;&#x65F6;&#x95F4;&#x5C31;&#x505A;</span>
+          </div>
+          <div class="tasks">
+            <article class="task"><span class="tag next">&#x5F85;&#x505A;</span><div><h4>&#x4E00;&#x952E;&#x6F14;&#x793A;</h4><p><code>scripts/demo_all.py</code>&#xFF1A;&#x5148;&#x68C0;&#x67E5;&#x73AF;&#x5883;&#xFF0C;&#x518D;&#x8DD1; replay&#xFF0C;&#x6709;&#x51ED;&#x8BC1;&#x65F6;&#x518D;&#x8DD1; smoke&#x3002;</p></div></article>
+            <article class="task"><span class="tag next">&#x5F85;&#x505A;</span><div><h4>&#x51ED;&#x8BC1;&#x68C0;&#x67E5;&#x5668;</h4><p><code>scripts/check_brightdata_env.py</code>&#xFF1A;&#x53EA;&#x663E;&#x793A;&#x662F;&#x5426;&#x5B58;&#x5728;&#xFF0C;&#x4E0D;&#x663E;&#x793A;&#x4EFB;&#x4F55;&#x51ED;&#x8BC1;&#x503C;&#x3002;</p></div></article>
+            <article class="task"><span class="tag next">&#x5F85;&#x505A;</span><div><h4>&#x63D0;&#x4EA4;&#x8D44;&#x4EA7;</h4><p>Cover image&#x3001;video&#x3001;slides&#x3001;public GitHub repo&#x3001;application URL &#x8FD8;&#x6CA1;&#x5B8C;&#x6210;&#x3002;</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>&#x660E;&#x5929;&#x6280;&#x672F;&#x987A;&#x5E8F;</h2>
+      <div class="timeline">
+        <article class="step"><b>01</b><h3>&#x52A0;&#x8F7D;&#x51ED;&#x8BC1;</h3><p>&#x5148;&#x590D;&#x5236;&#x6216;&#x52A0;&#x8F7D; Bright Data &#x73AF;&#x5883;&#x53D8;&#x91CF;&#xFF0C;&#x4E0D;&#x6253;&#x5370;&#x503C;&#x3002;</p></article>
+        <article class="step"><b>02</b><h3>&#x8DD1; US smoke</h3><p>&#x5148;&#x5C0F;&#x6837;&#x672C;&#x9A8C;&#x8BC1;&#x94FE;&#x8DEF;&#xFF0C;&#x4E0D;&#x76F4;&#x63A5;&#x6253; SG/US x10&#x3002;</p></article>
+        <article class="step"><b>03</b><h3>&#x505A; demo/index</h3><p>&#x8BA9;&#x8BC4;&#x59D4;&#x770B;&#x4E00;&#x4E2A;&#x9875;&#x9762;&#x5C31;&#x660E;&#x767D;&#x6280;&#x672F;&#x548C;&#x5546;&#x4E1A;&#x4EF7;&#x503C;&#x3002;</p></article>
+        <article class="step"><b>04</b><h3>&#x5F55;&#x5C4F;&#x63D0;&#x4EA4;</h3><p>&#x5F55;&#x6700;&#x77ED;&#x53EF;&#x4FE1;&#x8DEF;&#x5F84;&#xFF1A;tests&#x3001;replay&#x3001;manifest&#x3001;Bright Data smoke&#x3001;hotel + regulator story&#x3002;</p></article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>&#x672C;&#x5730;&#x6587;&#x4EF6;&#xFF1A;<code>demo/hackathon_status.html</code></div>
+      <div>&#x6280;&#x672F;&#x7F3A;&#x53E3;&#x8BE6;&#x89C1;&#xFF1A;<code>docs/TECHNICAL_GAPS.md</code></div>
+    </footer>
+  </main>
+</body>
+</html>

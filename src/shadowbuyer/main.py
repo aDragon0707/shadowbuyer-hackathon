@@ -87,7 +87,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-workers",
         type=int,
         default=None,
-        help="Active worker cap. The 1-3-1 topology requires <= 3.",
+        help="Active worker cap. Hackathon country probes allow <= 4.",
     )
     parser.add_argument(
         "--jitter-max-ms",
@@ -325,8 +325,8 @@ def _experiment_config(
     )
     repetitions = args.repetitions or default_repetitions
     max_workers = args.max_workers or default_workers
-    if max_workers > 3:
-        raise ValueError("max-workers must be <= 3 to preserve 1-3-1 topology")
+    if max_workers > 4:
+        raise ValueError("max-workers must be <= 4")
     if repetitions < 1:
         raise ValueError("repetitions must be >= 1")
 

@@ -8,6 +8,19 @@ config.json
 artifacts/
 evidence/
 raw_booking.json
+docs/archive/
+demo/archive/
+demo/video_qa*/
+demo/hyperframes_shadowbuyer_v2/
+
+# Intermediate demo-video iterations; keep only the final captioned submission video.
+demo/shadowbuyer_english_demo.mp4
+demo/shadowbuyer_final_english_demo.mp4
+demo/shadowbuyer_final_english_demo.srt
+demo/shadowbuyer_final_english_demo_captioned.mp4
+demo/shadowbuyer_final_english_demo_v2*
+demo/shadowbuyer_final_english_demo_v3*
+demo/shadowbuyer_final_english_demo_v4.mp4
 
 # Python caches and test output
 __pycache__/
